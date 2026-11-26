@@ -1,4 +1,4 @@
-# magicv2-root
+# magic_v2_root
 
 荣耀 Magic V2（`VER-AN10`，固件 `10.0.0.175`，内核 `5.15.180-android13-8-g1c54d617912d`）
 用一条 adb 连接拿到**临时完整 root** 的最小工具：一个脚本、一个二进制、一份配置。
