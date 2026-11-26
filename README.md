@@ -5,10 +5,23 @@
 
 ```
 magicv2-root.sh   主机侧脚本（提权 / 以 root 执行命令）
-bin/timer-shell   exploit，静态 aarch64，由 timerRoot 源码构建
+bin/timer-shell   exploit，静态 aarch64，由 native/timer.c 构建
 conf/timer.conf   这颗内核的符号地址与偏移
+native/timer.c    exploit 源码（timerRoot 的 MIT 源码，针对这颗内核修改）
+native/build.sh   构建脚本
 LICENSE           上游 timerRoot 的 MIT 许可
 ```
+
+## 自己构建
+
+需要 [zig](https://ziglang.org/download/)（用它的 `zig cc` 做 aarch64 静态链接）：
+
+```sh
+ZIG=/path/to/zig sh native/build.sh        # 重新生成 bin/timer-shell
+sha256sum bin/timer-shell                  # 05a018739677044e5acd88ddceb36d2fdc52a1e52c6576290a9582b50f773207
+```
+
+同一版本的 zig 构建结果与仓库里的二进制逐字节一致；换版本可能有差异，能跑就行。
 
 ## 要求
 
